@@ -14,6 +14,12 @@ if (isset($_POST['todo'])) {
     file_put_contents('todo.txt', serialize($todos));
     header('Location:index.php');
 }
+
+if (isset($_GET['status'])) {
+    $todos[$_GET['key']]['status'] = $_GET['status'];
+    file_put_contents('todo.txt', serialize($todos));
+    header('Location:index.php');
+}
 ?>
 
 <h1>Todo App</h1>
@@ -28,8 +34,19 @@ if (isset($_POST['todo'])) {
 <ul>
     <?php foreach ($todos as $key => $value): ?>
         <li>
-            <input type="checkbox" name="todo">
-            <label><?php echo $value['todo']; ?></label>
+            <input type="checkbox" name="todo"
+                onclick="window.location.href = 'index.php?status=<?php echo ($value['status'] == 1) ? '0' : '1'; ?>&key=<?php echo $key ?>'"<?php
+                            if ($value['status'] == 1)
+                                echo 'checked';
+                            ?>>
+            <label>
+                <?php
+                if ($value['status'] == 1)
+                    echo '<del>' . $value['todo'] . '</del>';
+                else
+                    echo $value['todo'];
+                ?>
+            </label>
             <a href='#'>hapus</a>
         </li>
     <?php endforeach ?>
