@@ -18,30 +18,18 @@ if (isset($_POST['todo'])) {
 <h1>Todo App</h1>
 
 <form method="POST">
-    <label>Apa Kegiatanmu Hari Ini?</label>
+    <label>Apa Kegiatanmu Hari Ini?</label><br>
     <input type="text" name="todo">
     <button type="submit">Simpan</button>
 </form>
 
+<p>List To-Do:</p>
 <ul>
-    <li>
-        <input type="checkbox" name="todo">
-        <label>Todo 1</label>
-        <a href="#">hapus</a>
-    </li>
-    <li>
-        <input type="checkbox" name="todo">
-        <label>Todo 2</label>
-        <a href="#">hapus</a>
-    </li>
-    <li>
-        <input type="checkbox" name="todo">
-        <label>Todo 2</label>
-        <a href="#">hapus</a>
-    </li>
-    <li>
-        <input type="checkbox" name="todo">
-        <label>Todo 3</label>
-        <a href="#">hapus</a>
-    </li>
+    <?php foreach ($todos as $key => $value): ?>
+        <li>
+            <input type="checkbox" name="todo">
+            <label><?php echo $value['todo']; ?></label>
+            <a href='#'>hapus</a>
+        </li>
+    <?php endforeach ?>
 </ul>
