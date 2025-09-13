@@ -1,7 +1,9 @@
 <?php
 $todos = [];
-$file = file_get_contents('todo.txt');
-$todos = unserialize($file);
+if (file_exists('todo.txt')) {
+    $file = file_get_contents('todo.txt');
+    $todos = unserialize($file);
+}
 
 if (isset($_POST['todo'])) {
     $data = $_POST['todo'];
